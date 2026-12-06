@@ -1,0 +1,1149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootFrame"
+    android:tag="bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E9E3D2">
+
+    <include
+        android:id="@+id/dashboardRoot"
+        layout="@layout/view_dashboard"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <com.kob.waveklinereader.NoAutoScrollScrollView
+        android:id="@+id/advancedRoot"
+        android:tag="bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E9E3D2"
+        android:fillViewport="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="24dp">
+
+            <!-- Top bar -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:layout_marginBottom="16dp">
+
+                <Button
+                    android:id="@+id/btnCloseAdvanced"
+                    style="@style/KobBtn"
+                    android:tag="btn_tonal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="‹  กลับหน้าหลัก" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp">
+
+                    <TextView
+                        android:tag="text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Wave K-Line Reader"
+                        android:textSize="20sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:tag="sub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="โหมดขั้นสูง · วินิจฉัย / ตั้งค่า / ดู log"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+            </LinearLayout>
+
+            <!-- Two columns of cards -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <!-- LEFT COLUMN -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginEnd="7dp">
+
+                <LinearLayout
+                    android:tag="card:20"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+                        <View
+                            android:tag="accent_bg:2"
+                            android:layout_width="4dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="อัปเดตแอป"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView
+                        android:id="@+id/tvUpdateStatus"
+                        android:tag="sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ยังไม่ได้ตรวจสอบอัปเดต"
+                        android:textSize="12.5sp"
+                        android:layout_marginBottom="12dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="0dp">
+                        <Button
+                            android:id="@+id/btnCheckUpdate"
+                            style="@style/KobBtn"
+                            android:tag="btn_tonal"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:text="ตรวจสอบอัปเดต" />
+                        <Button
+                            android:id="@+id/btnDownloadUpdate"
+                            style="@style/KobBtn"
+                            android:tag="btn_primary"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="ดาวน์โหลด &amp; ติดตั้ง" />
+                    </LinearLayout>
+                </LinearLayout>
+                <LinearLayout
+                    android:tag="card:20"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+                        <View
+                            android:tag="accent_bg:2"
+                            android:layout_width="4dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="อ่านข้อมูลจาก ECU"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <Button
+                        android:id="@+id/btnRead"
+                        style="@style/KobBtn"
+                        android:tag="btn_primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ลองอ่าน ECU (ครั้งเดียว)" />
+                    <View
+                        android:tag="divider"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp" />
+                    <TextView
+                        android:tag="accent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="อ่านซ้ำอัตโนมัติ"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <TextView
+                        android:tag="sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ไล่ลองปลุก+อ่าน ECU ซ้ำหลายรอบ หยุดเองถ้ารอบไหนได้ข้อมูลยาวพอ (ไม่ใช่แค่ ACK)"
+                        android:textSize="11.5sp"
+                        android:layout_marginBottom="10dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="0dp">
+                        <EditText
+                            android:id="@+id/etRetryCount"
+                            android:tag="field"
+                            android:layout_width="72dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:text="5"
+                            android:textSize="14sp"
+                            android:importantForAutofill="no"
+                            android:layout_marginEnd="10dp" />
+                        <Button
+                            android:id="@+id/btnReadRetry"
+                            style="@style/KobBtn"
+                            android:tag="btn_tonal"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:text="เริ่มอ่านซ้ำ" />
+                    </LinearLayout>
+                    <View
+                        android:tag="divider"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp" />
+                    <TextView
+                        android:tag="accent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="อ่านแบบ Real-time"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <TextView
+                        android:tag="sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ปลุก+อ่าน ECU วนซ้ำตามช่วงเวลาที่ตั้ง จนกว่าจะกดหยุด (ปุ่มเริ่ม/หยุดอยู่ที่หน้าหลัก)"
+                        android:textSize="11.5sp"
+                        android:layout_marginBottom="10dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="0dp">
+                        <EditText
+                            android:id="@+id/etRealtimeInterval"
+                            android:tag="field"
+                            android:layout_width="72dp"
+                            android:layout_height="wrap_content"
+                            android:minHeight="44dp"
+                            android:gravity="center"
+                            android:inputType="number"
+                            android:text="150"
+                            android:textSize="14sp"
+                            android:importantForAutofill="no"
+                            android:layout_marginEnd="10dp" />
+                        <TextView
+                            android:tag="sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="มิลลิวินาที (ms) ต่อรอบ"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                    <View
+                        android:tag="divider"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="14dp" />
+                    <TextView
+                        android:tag="accent"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="สแกนหา Table ที่ถูกต้อง"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="4dp" />
+                    <TextView
+                        android:tag="sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ไล่ขอ table 0x00–0x20 ทีละตัวจาก ECU แล้วดูว่าตัวไหนตอบยาวผิดปกติ (มีข้อมูลจริง) ใช้เวลาประมาณ 40 วินาที"
+                        android:textSize="11.5sp"
+                        android:layout_marginBottom="10dp" />
+                    <Button
+                        android:id="@+id/btnScanTables"
+                        style="@style/KobBtn"
+                        android:tag="btn_tonal"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="เริ่มสแกน" />
+                </LinearLayout>
+                <LinearLayout
+                    android:tag="card:20"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_marginBottom="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+                        <View
+                            android:tag="accent_bg:2"
+                            android:layout_width="4dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ตัวอย่าง / หา offset อัตโนมัติ"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView
+                        android:tag="sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="อ่าน ECU ก่อน แล้วตั้งชื่อสถานะ (เช่น ปล่อยคันเร่ง / บิดสุด) กดบันทึก ทำซ้ำหลายสถานะแล้วกดวิเคราะห์"
+                        android:textSize="11.5sp"
+                        android:layout_marginBottom="10dp" />
+                    <EditText
+                        android:id="@+id/etLabel"
+                        android:tag="field"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="44dp"
+                        android:gravity="center_vertical"
+                        android:hint="เช่น ปล่อยคันเร่ง"
+                        android:inputType="text"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textSize="14sp"
+                        android:importantForAutofill="no"
+                        android:layout_marginBottom="10dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="8dp">
+                        <Button
+                            android:id="@+id/btnSaveSample"
+                            style="@style/KobBtn"
+                            android:tag="btn_primary"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:text="บันทึกตัวอย่าง" />
+                        <Button
+                            android:id="@+id/btnAnalyze"
+                            style="@style/KobBtn"
+                            android:tag="btn_tonal"
+                            android:layout_width="0dp"
+                            android:layout_weight="1"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="วิเคราะห์" />
+                    </LinearLayout>
+                    <Button
+                        android:id="@+id/btnClearSamples"
+                        style="@style/KobBtn"
+                        android:tag="btn_outline"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ล้างตัวอย่างทั้งหมด" />
+                </LinearLayout>
+                </LinearLayout>
+
+                <!-- RIGHT COLUMN -->
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="7dp">
+
+                <LinearLayout
+                    android:tag="card:20"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_marginBottom="14dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:layout_marginBottom="10dp">
+                        <View
+                            android:tag="accent_bg:2"
+                            android:layout_width="4dp"
+                            android:layout_height="16dp"
+                            android:layout_marginEnd="8dp" />
+                        <TextView
+                            android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ตั้งค่า offset"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+                    </LinearLayout>
+                    <TextView
+                        android:tag="sub"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="ปรับได้โดยไม่ต้อง build ใหม่ — ใส่เลข byte แล้วกด “ใช้ค่านี้” ค่าจะถูกจำไว้ในเครื่อง"
+                        android:textSize="11.5sp"
+                        android:layout_marginBottom="12dp" />
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="10dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="RPM (byte แรกของ 2 byte)"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffRpm"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="TPS"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffTps"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="10dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ECT"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffEct"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="IAT"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffIat"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="10dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="O2 (ตาราง 0x20)"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffAf"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="แบตเตอรี่"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffBatt"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="10dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginEnd="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ไฟเตือน (byte)"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffLightByte"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical"
+                            android:layout_marginStart="6dp">
+                            <TextView
+                                android:tag="sub"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ไฟเตือน (bit 0-7)"
+                                android:textSize="10.5sp"
+                                android:layout_marginBottom="4dp" />
+                            <EditText
+                                android:id="@+id/etOffLightBit"
+                                android:tag="field"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:minHeight="44dp"
+                                android:gravity="center_vertical"
+                                android:inputType="number"
+                                android:paddingStart="12dp"
+                                android:paddingEnd="12dp"
+                                android:textSize="14sp"
+                                android:importantForAutofill="no" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <Button
+                        android:id="@+id/btnApplyOffsets"
+                        style="@style/KobBtn"
+                        android:tag="btn_primary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="ใช้ค่านี้" />
+                </LinearLayout>
+                <LinearLayout
+                    android:tag="card:20"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp"
+                    android:layout_marginBottom="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical"
+                        android:layout_marginTop="0dp"
+                        android:layout_marginBottom="10dp">
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+                            <View
+                                android:tag="accent_bg:2"
+                                android:layout_width="4dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="8dp" />
+                            <TextView
+                                android:tag="text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Log การสื่อสาร (hex)"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                        <Button
+                            android:id="@+id/btnCopyLog"
+                            style="@style/KobBtnSmall"
+                            android:tag="btn_tonal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:text="คัดลอก" />
+                        <Button
+                            android:id="@+id/btnClearLog"
+                            style="@style/KobBtnSmall"
+                            android:tag="btn_outline"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ล้าง log" />
+                    </LinearLayout>
+                    <ScrollView
+                        android:id="@+id/scrollLog"
+                        android:layout_width="match_parent"
+                        android:layout_height="360dp"
+                        android:background="@drawable/bg_terminal"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:id="@+id/tvLog"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="monospace"
+                            android:text="รอการเชื่อมต่อ..."
+                            android:textColor="#8FDC9A"
+                            android:textIsSelectable="true"
+                            android:textSize="11sp" />
+                    </ScrollView>
+                </LinearLayout>
+                </LinearLayout>
+            </LinearLayout>
+
+
+            <!-- UI scale (buttons built in code) -->
+            <LinearLayout
+                android:tag="card:20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <View
+                        android:tag="accent_bg:2"
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:tag="text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="📐  ขนาด UI"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:tag="sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="ย่อ/ขยายทั้งแอป (ตัวอักษร ปุ่ม การ์ด) 100% = ขนาดปกติ, ตัวเลขน้อยลง = ย่อเล็กลงเพื่อให้เห็นข้อมูลได้มากขึ้น"
+                    android:textSize="11.5sp"
+                    android:layout_marginBottom="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/uiScaleContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- Theme / colors (built in code, grouped by type) -->
+            <LinearLayout
+                android:tag="card:20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <View
+                        android:tag="accent_bg:2"
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:tag="text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🎨  ปรับสี / ธีม"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:tag="sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="เลือกชุดสีสำเร็จรูป หรือแตะช่องสีแต่ละอันเพื่อปรับเอง — เปลี่ยนแล้วใช้กับทั้งหน้าหลักและโหมดขั้นสูงทันที"
+                    android:textSize="11.5sp"
+                    android:layout_marginBottom="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/themeContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+
+            <!-- App icon picker (built in code, see AppIconPicker.kt) -->
+            <LinearLayout
+                android:tag="card:20"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="14dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="4dp">
+                    <View
+                        android:tag="accent_bg:2"
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:tag="text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🖼  ไอคอนแอป"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:tag="sub"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="แตะไอคอนที่ชอบเพื่อเปลี่ยนไอคอนแอปบนหน้าจอโฮม — บางเครื่องไอคอนจะเปลี่ยนช้าไม่กี่วินาที หรือแอปอาจปิดไปแวบหนึ่ง"
+                    android:textSize="11.5sp"
+                    android:layout_marginBottom="12dp" />
+
+                <LinearLayout
+                    android:id="@+id/iconContainer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </LinearLayout>
+    </com.kob.waveklinereader.NoAutoScrollScrollView>
+
+    <!-- DTC page: read / clear ECU error codes -->
+    <LinearLayout
+        android:id="@+id/dtcRoot"
+        android:tag="bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E9E3D2"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="16dp"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:layout_marginBottom="14dp">
+
+            <Button
+                android:id="@+id/btnCloseDtc"
+                style="@style/KobBtn"
+                android:tag="btn_tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="‹  กลับหน้าหลัก" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical"
+                android:layout_marginStart="16dp">
+
+                <TextView
+                    android:tag="text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="อ่าน / ลบ รหัส error (DTC)"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:tag="sub"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ตรวจปัญหาจากรหัสที่ ECU จำไว้"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+
+            <ScrollView
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:layout_marginEnd="7dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <LinearLayout
+                        android:tag="card:20"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="14dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="8dp">
+                            <View
+                                android:tag="accent_bg:2"
+                                android:layout_width="4dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="8dp" />
+                            <TextView
+                                android:tag="text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="DTC คืออะไร"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                        <TextView
+                            android:tag="sub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="DTC คือรหัส error ที่ ECU จดจำไว้เมื่อเซนเซอร์หรือวงจรผิดปกติ (เช่น 07-01) หน้านี้อ่านรหัสออกมาแปลเป็นภาษาไทย และลบรหัสได้หลังซ่อมแล้ว"
+                            android:textSize="12sp"
+                            android:layout_marginBottom="0dp" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:tag="card:20"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="14dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="8dp">
+                            <View
+                                android:tag="accent_bg:2"
+                                android:layout_width="4dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="8dp" />
+                            <TextView
+                                android:tag="text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="อ่านรหัส error"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                        <TextView
+                            android:tag="sub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ดึงรหัสทั้ง “ปัจจุบัน” (ยังเกิดอยู่ตอนนี้) และ “อดีต” (เคยเกิดแล้ว ECU จำไว้) ใช้เวลา 5–10 วินาที ไม่เปลี่ยนค่าใดๆ ใน ECU"
+                            android:textSize="12sp"
+                            android:layout_marginBottom="10dp" />
+                        <Button
+                            android:id="@+id/btnDtcRead"
+                            style="@style/KobBtn"
+                            android:tag="btn_primary"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="อ่านรหัสจาก ECU" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:tag="card:20"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="14dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="8dp">
+                            <View
+                                android:tag="accent_bg:2"
+                                android:layout_width="4dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="8dp" />
+                            <TextView
+                                android:tag="text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ลบรหัส error"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                        <TextView
+                            android:tag="sub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="สั่งให้ ECU ล้างรหัสทั้งหมด ใช้หลังแก้ปัญหาแล้วเท่านั้น ถ้าปัญหายังอยู่ รหัสจะกลับมาอีก (มีหน้าต่างยืนยันก่อนลบทุกครั้ง)"
+                            android:textSize="12sp"
+                            android:layout_marginBottom="10dp" />
+                        <Button
+                            android:id="@+id/btnDtcClear"
+                            style="@style/KobBtn"
+                            android:tag="btn_danger"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="ลบรหัส error ใน ECU" />
+                    </LinearLayout>
+                    <LinearLayout
+                        android:tag="card:20"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp"
+                        android:layout_marginBottom="0dp">
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal"
+                            android:layout_marginBottom="8dp">
+                            <View
+                                android:tag="accent_bg:2"
+                                android:layout_width="4dp"
+                                android:layout_height="16dp"
+                                android:layout_marginEnd="8dp" />
+                            <TextView
+                                android:tag="text"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="ก่อนใช้งาน"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+                        </LinearLayout>
+                        <TextView
+                            android:tag="sub"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="1) เชื่อมต่อสายให้เรียบร้อย  2) เปิดสวิตช์กุญแจ  3) ถ้ากำลังอ่านค่า real-time อยู่ ให้กลับไปกด “หยุดอ่านค่า” ก่อน"
+                            android:textSize="12sp"
+                            android:layout_marginBottom="0dp" />
+                    </LinearLayout>
+                </LinearLayout>
+            </ScrollView>
+
+            <LinearLayout
+                android:tag="card:20"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_weight="1.25"
+                android:layout_marginStart="7dp"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:layout_marginBottom="8dp">
+                    <View
+                        android:tag="accent_bg:2"
+                        android:layout_width="4dp"
+                        android:layout_height="16dp"
+                        android:layout_marginEnd="8dp" />
+                    <TextView
+                        android:tag="text"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="ผลลัพธ์"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <ScrollView
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/tvDtcResult"
+                        android:tag="text"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="กดปุ่ม “อ่านรหัสจาก ECU” เพื่อเริ่มอ่าน"
+                        android:textIsSelectable="true"
+                        android:textSize="13sp" />
+                </ScrollView>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

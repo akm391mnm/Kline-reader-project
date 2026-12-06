@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_app_01_bg">#F5F0E6</color>
+    <color name="ic_app_02_bg">#1F2937</color>
+    <color name="ic_app_03_bg">#DC2626</color>
+    <color name="ic_app_04_bg">#0A0A0A</color>
+    <color name="ic_app_05_bg">#312E81</color>
+    <color name="ic_app_06_bg">#1F2937</color>
+    <color name="ic_app_07_bg">#1E3A8A</color>
+    <color name="ic_app_08_bg">#0A0A0A</color>
+    <color name="ic_app_09_bg">#2563EB</color>
+    <color name="ic_app_10_bg">#4F46E5</color>
+    <color name="ic_app_11_bg">#F5F0E6</color>
+    <color name="ic_app_12_bg">#6D28D9</color>
+    <color name="ic_app_13_bg">#18181B</color>
+    <color name="ic_app_14_bg">#1F1235</color>
+    <color name="ic_app_15_bg">#0F172A</color>
+    <color name="ic_app_16_bg">#BE123C</color>
+    <color name="ic_app_17_bg">#14532D</color>
+    <color name="ic_app_18_bg">#1F2937</color>
+    <color name="ic_app_19_bg">#EA580C</color>
+    <color name="ic_app_20_bg">#6D28D9</color>
+    <color name="ic_app_21_bg">#334155</color>
+    <color name="ic_app_22_bg">#0EA5E9</color>
+    <color name="ic_app_23_bg">#18181B</color>
+    <color name="ic_app_24_bg">#E7D9C0</color>
+</resources>

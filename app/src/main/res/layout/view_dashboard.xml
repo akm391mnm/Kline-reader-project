@@ -1,0 +1,598 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    android:tag="bg" xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#E9E3D2"
+    android:orientation="horizontal"
+    android:padding="14dp">
+
+    <LinearLayout
+    android:tag="card:20"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:background="@drawable/bg_paper_card"
+        android:orientation="vertical"
+        android:paddingStart="18dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="18dp"
+        android:paddingBottom="8dp">
+
+        <TextView
+    android:tag="text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Live Data"
+            android:textColor="#1D1B16"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="112dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+    android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="รอบเครื่อง"
+                            android:textColor="#1D1B16"
+                            android:textSize="15sp" />
+
+                        <TextView
+    android:tag="sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="RPM"
+                            android:textColor="#6D6657"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbRpm"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="14dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bar_paper"
+                        android:progressTint="#D2562B" />
+
+                    <TextView
+    android:tag="text"
+                        android:id="@+id/tvRpm"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
+                        android:minWidth="76dp"
+                        android:text="--"
+                        android:textColor="#1D1B16"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+    android:tag="sub"
+                        android:layout_width="34dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="rpm"
+                        android:textColor="#6D6657"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+    android:tag="divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D9D2C3" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="112dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+    android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="คันเร่ง"
+                            android:textColor="#1D1B16"
+                            android:textSize="15sp" />
+
+                        <TextView
+    android:tag="sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="TPS"
+                            android:textColor="#6D6657"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbTps"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="14dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bar_paper"
+                        android:progressTint="#2F6B3A" />
+
+                    <TextView
+    android:tag="text"
+                        android:id="@+id/tvTps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
+                        android:minWidth="76dp"
+                        android:text="--"
+                        android:textColor="#1D1B16"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+    android:tag="sub"
+                        android:layout_width="34dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="%"
+                        android:textColor="#6D6657"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+    android:tag="divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D9D2C3" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="112dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+    android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="อุณหภูมิเครื่อง"
+                            android:textColor="#1D1B16"
+                            android:textSize="15sp" />
+
+                        <TextView
+    android:tag="sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ECT"
+                            android:textColor="#6D6657"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbEct"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="14dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bar_paper"
+                        android:progressTint="#C28A1A" />
+
+                    <TextView
+    android:tag="text"
+                        android:id="@+id/tvEct"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
+                        android:minWidth="76dp"
+                        android:text="--"
+                        android:textColor="#1D1B16"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+    android:tag="sub"
+                        android:layout_width="34dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text=""
+                        android:textColor="#6D6657"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+    android:tag="divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D9D2C3" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="112dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+    android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="อากาศ"
+                            android:textColor="#1D1B16"
+                            android:textSize="15sp" />
+
+                        <TextView
+    android:tag="sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="IAT"
+                            android:textColor="#6D6657"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbIat"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="14dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bar_paper"
+                        android:progressTint="#2D5F8A" />
+
+                    <TextView
+    android:tag="text"
+                        android:id="@+id/tvIat"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
+                        android:minWidth="76dp"
+                        android:text="--"
+                        android:textColor="#1D1B16"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+    android:tag="sub"
+                        android:layout_width="34dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text=""
+                        android:textColor="#6D6657"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+    android:tag="divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D9D2C3" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="112dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+    android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="อากาศ/น้ำมัน"
+                            android:textColor="#1D1B16"
+                            android:textSize="15sp" />
+
+                        <TextView
+    android:tag="sub"
+                            android:id="@+id/tvAfSub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="AFR"
+                            android:textColor="#6D6657"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbAf"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="14dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bar_paper"
+                        android:progressTint="#6A3F8F" />
+
+                    <TextView
+    android:tag="text"
+                        android:id="@+id/tvAf"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
+                        android:minWidth="76dp"
+                        android:text="--"
+                        android:textColor="#1D1B16"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+    android:tag="sub"
+                        android:layout_width="34dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text=""
+                        android:textColor="#6D6657"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+    android:tag="divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D9D2C3" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <LinearLayout
+                        android:layout_width="112dp"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+    android:tag="text"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="แบตเตอรี่"
+                            android:textColor="#1D1B16"
+                            android:textSize="15sp" />
+
+                        <TextView
+    android:tag="sub"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="BATT"
+                            android:textColor="#6D6657"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <ProgressBar
+                        android:id="@+id/pbBatt"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="14dp"
+                        android:layout_weight="1"
+                        android:max="100"
+                        android:progress="0"
+                        android:progressDrawable="@drawable/bar_paper"
+                        android:progressTint="#B8860B" />
+
+                    <TextView
+    android:tag="text"
+                        android:id="@+id/tvBatt"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="12dp"
+                        android:gravity="end"
+                        android:minWidth="76dp"
+                        android:text="--"
+                        android:textColor="#1D1B16"
+                        android:textSize="28sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+    android:tag="sub"
+                        android:layout_width="34dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:text="V"
+                        android:textColor="#6D6657"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <View
+    android:tag="divider"
+                    android:layout_width="match_parent"
+                    android:layout_height="1dp"
+                    android:background="#D9D2C3" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="0.7"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+    android:tag="text"
+                android:layout_width="112dp"
+                android:layout_height="wrap_content"
+                android:text="ไฟเตือน"
+                android:textColor="#1D1B16"
+                android:textSize="15sp" />
+
+            <TextView
+    android:tag="text"
+                android:id="@+id/tvLight"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="end"
+                android:text="--"
+                android:textColor="#1D1B16"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="190dp"
+        android:layout_height="match_parent"
+        android:layout_marginStart="12dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+    android:tag="card:20"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_paper_card"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+    android:tag="sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="0dp"
+                android:text="สายอ่านค่า"
+                android:textColor="#6D6657"
+                android:textSize="11sp" />
+
+            <TextView
+    android:tag="text"
+                android:id="@+id/tvAdapterStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:text="ยังไม่ได้เชื่อมต่อสาย"
+                android:textColor="#1D1B16"
+                android:textSize="12sp" />
+
+            <TextView
+    android:tag="sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="ECU"
+                android:textColor="#6D6657"
+                android:textSize="11sp" />
+
+            <TextView
+    android:tag="text"
+                android:id="@+id/tvEcuStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="3"
+                android:text="ยังไม่ได้ลองคุยกับ ECU"
+                android:textColor="#1D1B16"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+            <Button
+    android:tag="btn_dark"
+                android:id="@+id/btnConnect"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_dark"
+                android:text="เชื่อมต่อสาย"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <Button
+    android:tag="btn_primary"
+                android:id="@+id/btnRealtime"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_primary"
+                android:text="เริ่มอ่านค่า"
+                android:textAllCaps="false"
+                android:textColor="#FFFFFF"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+
+            <Button
+    android:tag="btn_outline"
+                android:id="@+id/btnDisconnect"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/btn_outline"
+                android:text="ตัดการเชื่อมต่อ"
+                android:textAllCaps="false"
+                android:textColor="#1D1B16"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <Button
+    android:tag="btn_outline"
+                android:id="@+id/btnAdvanced"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/btn_outline"
+                android:contentDescription="ตั้งค่าแอป (สี, ขนาด UI, offset) และเครื่องมือ debug"
+                android:text="⚙  ตั้งค่า / โหมดขั้นสูง"
+                android:textAllCaps="false"
+                android:textColor="#1D1B16"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <Button
+    android:tag="btn_tonal"
+                android:id="@+id/btnDtc"
+                android:layout_width="match_parent"
+                android:layout_height="36dp"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/btn_outline"
+                android:contentDescription="อ่านและลบรหัส error (DTC) ที่ ECU จำไว้"
+                android:text="อ่าน / ลบ รหัส error (DTC)"
+                android:textAllCaps="false"
+                android:textColor="#1D1B16"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>
